@@ -10,6 +10,7 @@ describe(weirdGlyph, () => {
         category: fixture.category,
         variant: fixture.variant,
       })
+
       expect({
         result,
         options: {
@@ -28,6 +29,7 @@ describe(weirdGlyph, () => {
       category: 'invalid-category',
       variant: 'regular',
     })
+
     expect(result).toBe(input)
   })
 
@@ -38,6 +40,7 @@ describe(weirdGlyph, () => {
       // @ts-expect-error invalid variant for testing
       variant: 'invalid-variant',
     })
+
     expect(result).toBe(input)
   })
 
@@ -46,6 +49,7 @@ describe(weirdGlyph, () => {
       category: 'serif',
       variant: 'bold',
     })
+
     expect(result).toBe('')
   })
 
@@ -55,6 +59,7 @@ describe(weirdGlyph, () => {
       category: 'serif',
       variant: 'bold',
     })
+
     // Should convert H, e, l, o but preserve !, @, #, $, %, space, and Chinese characters
     expect(result).toContain('!')
     expect(result).toContain('@')
@@ -68,6 +73,7 @@ describe(weirdGlyph, () => {
       category: 'monospace',
       variant: 'regular',
     })
+
     // T, e, s, t, 1, 2, 3 should be converted
     // !, @, # should be preserved
     expect(result).toContain('!')
@@ -82,6 +88,7 @@ describe(weirdGlyph, () => {
       category: 'serif',
       variant: 'bold',
     })
+
     expect(result).toBe(input)
   })
 
@@ -91,6 +98,7 @@ describe(weirdGlyph, () => {
       category: 'serif',
       variant: 'bold',
     })
+
     // cSpell: disable-next-line
     expect(result).toBe('𝐀𝐁𝐂𝐗𝐘𝐙')
   })
@@ -101,6 +109,7 @@ describe(weirdGlyph, () => {
       category: 'serif',
       variant: 'bold',
     })
+
     // cSpell: disable-next-line
     expect(result).toBe('𝐚𝐛𝐜𝐱𝐲𝐳')
   })
@@ -111,6 +120,7 @@ describe(weirdGlyph, () => {
       category: 'serif',
       variant: 'bold',
     })
+
     expect(result).toBe('𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗')
   })
 
@@ -120,8 +130,11 @@ describe(weirdGlyph, () => {
       category: 'serif',
       variant: 'bold',
     })
+
     expect(result).toContain(' ')
+
     const parts = result.split(' ')
+
     expect(parts).toHaveLength(2)
   })
 })
@@ -133,16 +146,19 @@ describe(BASE_GLYPHS_STRING, () => {
 
   it('should contain all uppercase letters A-Z', () => {
     const uppercase = BASE_GLYPHS_STRING.slice(0, 26)
+
     expect(uppercase).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZ')
   })
 
   it('should contain all lowercase letters a-z', () => {
     const lowercase = BASE_GLYPHS_STRING.slice(26, 52)
+
     expect(lowercase).toBe('abcdefghijklmnopqrstuvwxyz')
   })
 
   it('should contain all digits 0-9', () => {
     const digits = BASE_GLYPHS_STRING.slice(52, 62)
+
     expect(digits).toBe('0123456789')
   })
 })
